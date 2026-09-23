@@ -35,7 +35,7 @@ netsh firewall show all
 
 The `netsh` utility can be used (intentionally or maliciously) to modify and view firewall rules. The command `netsh firewall show all` shows all firewall rules on the device (though this command specifically is deprecated). In the output in the screenshot above, there are no rules shown, meaning that there are no active rules on the device.
 
-## `netstat` - \[T1049] System Network Connections Discovery
+### `netstat` - \[T1049] System Network Connections Discovery
 ```
 netstat -ano
 ```
@@ -43,7 +43,7 @@ netstat -ano
 
 `netstat` is a utility that lists active network connections on the device. The `-a` flag displays all active TCP connections and the TCP and UDP ports the computer is listening on. `-n` expresses addresses and port numbers numerically, and hides names. `-o` includes the process IDs for the connections. An example from the output is showing the TCP connection `10.0.17.69:50277` to `104.208.204.88:443` under process 2504. Using `netstat` allows attackers to find nearby devices, and enumerate the network very passively.
 
-## `reg` - \[T1012] Query Registry
+### `reg` - \[T1012] Query Registry
 ```
 reg query hklm\software
 ```
@@ -51,28 +51,28 @@ reg query hklm\software
 
 `reg` is the command-line utility for managing the Windows Registry. The `reg query hklm\software` command shows every sub-registry in the Software hive. This can be used to give a general idea of the software installed on the device, as many applications will make keys in that hive.
 
-## `systeminfo` - \[T1082] System Information Discovery
+### `systeminfo` - \[T1082] System Information Discovery
 ```
 systeminfo
 ```
 ![[Pasted image 20260919231051.png]]
 
 `systeminfo` shows a vast amount of information about the device. This information can be used to compromise the device using device- or hotfix-specific vulnerabilities. For example, the hotfix KBs are listed in the output, along with the devices name, Windows path, System path, installed memory, boot device path, processor name and model, NIC capabilities, and much more.
-## `tasklist` - \[T1057] Process Discovery
+### `tasklist` - \[T1057] Process Discovery
 ```
 tasklist /v
 ```
 ![[Pasted image 20260919231722.png]]
 
 `tasklist` is essentially a command-line version of the Windows Task Manager. It lists all running processes and their PIDs. It can be used to find out what's running on the device, including things like EDRs and RMM agents.
-## `arp` - \[T1018] Remote System Discovery
+### `arp` - \[T1018] Remote System Discovery
 ```
 arp -a
 ```
 ![[Pasted image 20260919232602.png]]
 
 `arp` is the command line utility for interacting with the Address Resolution Protocol cache on the device. It can be used to see the mac addresses of local devices, and gain a little bit of network information. It can also tell you a little bit of information about those other devices using their OUIs.
-## `wmic` - \[T1047] Windows Management Instrumentation
+### `wmic` - \[T1047] Windows Management Instrumentation
 ```
 wmic volume list brief
 ```
@@ -80,3 +80,7 @@ wmic volume list brief
 
 The Windows Management Instrumentation Command-line (or `wmic`) is the console prompt for the Windows Management Instrumentation. It can list and configure various low-level functions of the Windows operating system. In the screenshot and command above, it's being used to list the drives visible to Windows, including their maximum capacity, remaining space, file system, and drive label. This information can give an attacker a more in-depth profile of a target device.
 ## Questions to Answer
+1. `arp` seemed to reveal the most useful information for lateral movement, as it showed the table of devices that are on the local network segment.
+2. Many of these binaries would be suspicious to a defender, but I think the one I'd be most worried about is `netsh`. Even in a list of commands like `net localgroup administrators`, `netsh` stands out by not only being somewhat niche, but I can't think of many people who would use it other than hackers. `net` has the chance of being found in a Reddit comments section, but `netsh` feels much more obscure.
+3. An attacker might use `wmic` instead of PowerShell to avoid detection through PowerShell logs. PowerShell has extensive documentation and logging, so many EDRs, defenders, and forensics analysts will check it first (or early) into a search. `wmic` is also a LOLBin, so it can be used by other processes and applications in a legitimate setting.
+# Execution, Download, and Defense Evasion LOLBin Execution
