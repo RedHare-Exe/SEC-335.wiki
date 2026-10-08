@@ -137,3 +137,34 @@ scp champuser@10.0.17.45:/home/champuser/scaryLookingFile.txt C:\Temp\scpScaryLo
 1. `scp`, `bitsadmin`, and `certutil` can download a file without triggering most firewall alerts, as they likely aren't accounted for in hardening.
 2. `regsvr32` can execute code without writing it to the disk by executing a remote `.sct` script file using the `/i` option.
 3. `msbuild` can be used to run inline tasks. Inline tasks can be used to compile and run C# or Visual Basic code in a command line, without much oversight form the OS. This shows a deeper problem; the presence of any compiler on a device allows you to compile and run executables locally on that device.
+# LOLBin Detection and Threat Report
+## Detection
+![[Pasted image 20261007190206.png]]
+Above: Installing and setting up Sysmon with the SwiftOnSecurity Sysmon Config. 
+### `netstat`
+![[Pasted image 20261007192056.png]]
+### `arp`
+![[Pasted image 20261007192222.png]]
+### `curl`
+![[Pasted image 20261007192531.png]]
+### `wmic`
+![[Pasted image 20261007192646.png]]
+### `scp`
+![[Pasted image 20261007192950.png]]
+![[Pasted image 20261007193019.png]]
+![[Pasted image 20261007193052.png]]
+## Threat Report
+### Executive Summary
+LOLBins, or "Living off the Land Binaries," are applications that come with an operating system that can be exploited by attackers. The use of these applications by an attacker is scary because they can often be hard to detect. The use of any LOLBin can simply be a genuine use of the application. LOLBins aren't some hypothetical use case either: threat actors (especially nation-state threat groups) often use them to make their own attack patterns harder to detect. Some threat actors that commonly use LOLBins are Volt Typhoon, Cozy Bear, Lazarus Group, OceanLotus, and MuddyWater. This threat report shows some examples of LOLBins being used in an environment.
+### LOLBin Documentation
+Please see the table found in [[#LOLBin Identification and Documentation]].
+### Execution Evidence
+Please see the screenshots and documentation in [[#Discovery and Reconnaissance LOLBin Execution]] and [[#Execution, Download, and Defense Evasion LOLBin Execution]].
+### Detection Recommendations
+Network defenders looking to protect against LOLBins should create logging methods for detecting started processes from the command line. [Sysmon](https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon), a Windows Sysinternals tool, can be used to do just this. When logging starting processes, Sysmon will include the exact file that was executed, what directory it was executed from, what user account executed it, what terminal session it was run in, and much more. Sysmon can also track clipboard events, file deletions, DNS queries, and many more critical events. A defender might consider setting up Sysmon in a way that makes sense in their environment, and creating alerts off of the use of specific LOLBins, tracked through Sysmon's Event 1: Process creation. Some sample LOLBins to track the execution of are list in [[#LOLBin Identification and Documentation]], [[#Discovery and Reconnaissance LOLBin Execution]], and [[#Execution, Download, and Defense Evasion LOLBin Execution]], and a selection of example Sysmon logs can be found in [[#Detection]].
+### Mitigation Recommendations
+A defender that's concerned with mitigation more than just detection can look into options restricting user access to terminals, like Command Prompt and Powershell. One method of doing this is a Group Policy Object that disables access to Command Prompt. In environments where users need access to the Command Prompt, a defender can restrict access to specific LOLBins that they're concerned about (as an example; a GPO that prevents the user from running `certutil` in the Command Prompt). This keeps risk low, so an attacker who has access to a user account won't be able to use LOLBins to continue their attack.
+## Questions to answer
+1. Without the use of Sysmon, any of these LOLBins would be difficult to detect. That being said, out of the LOLBins I've used, I'd argue that `curl` might be the most difficult. This is because `curl` is a genuinely commonly used utility; it would produce frequent false positives in many environments. On the opposite end of that spectrum, I would say `bitsadmin` would be easiest to detect because of it's obscurity. Sure, you wouldn't have an alert set for it most likely, but it would jump out at anyone going through logs based on sheer shock value.
+2. Blocking LOLBins can break system functionality because by nature, they're critical to the operating system. A defender has to decide the value of each LOLBin when deciding if it should be blocked. Blocking `curl` greatly decreases attack surface, but may also cause users (especially developers) to complain. Disabling `bitsadmin` disables Windows Update. Things would likely hit the fan hard if you disabled `reg`.
+3. I personally would prioritize LOLBins based on recent attacks. For example, I tried to copy as many attack methods from Volt Typhoon as I could in this lab, which gives me a good idea of what to try to prevent (or at least look for). Going forward, I would try to keep up with major attacks that involve LOLBins, and update my logging and GPOs to prevent those kinds of attacks on my environment if possible.
