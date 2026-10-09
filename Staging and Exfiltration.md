@@ -64,3 +64,7 @@ This video shows the extracting and checking of the files.
 1. 7zip created the smallest file.
 2. `tar` and 7zip felt equally easy. I would say that `tar` was a little bit easier because it created a directory by default, instead of dumping all of the extracted files into the current folder. However, that's up to user preference.
 # Non-Standard Protocol Exfiltration
+## Using HTTP POST
+![[2026-10-09 14-57-37.mp4]]![[2026-10-09 14-57-37.mp4]]
+## Using SMTP
+![[smtp.mp4]]
