@@ -31,6 +31,21 @@ cmdkey /list
 ```
 `cmdkey` is the Windows utility for storing and managing credentials for logging into other devices. `/list` shows all cached credentials. If you find accounts in  `/list`, it's worth it to check the groups that those accounts are a part of to see if you can use them for local privilege escalation.
 ## Compression
+![[Pasted image 20261009125125.png]]
+
+The `.7z` file. Found [here](https://github.com/RedHare-Exe/SEC-335/blob/main/Staging%20and%20Exfiltration/enum%20archives/enum.7z).
+
+![[Pasted image 20261009125421.png]]
+
+The `.tar.gz` file. Found [here](https://github.com/RedHare-Exe/SEC-335/blob/main/Staging%20and%20Exfiltration/enum%20archives/enum.tar.gz).
+
+![[Pasted image 20261009125803.png]]
+
+The `.zip` file made with Powershell's `Compress-Archive` cmdlet. Found [here](https://github.com/RedHare-Exe/SEC-335/blob/main/Staging%20and%20Exfiltration/enum%20archives/enum.zip).
+
+![[Pasted image 20261009131522.png]]
+
+`ddfGenerator.ps1` is a solution to the fact that `makecab` can't by default create an archive out of a folder. To make a `.cab` archive with multiple files in it, one has to create a `.ddf` file that describes the method of created the `.cab` file to `makecab`. `ddfGenerator.ps1` automates this process, then creates the `.cab` file, and deletes the `.ddf` file when it's done. `ddfGenerator.ps1` is available [here](https://github.com/RedHare-Exe/SEC-335/blob/main/Staging%20and%20Exfiltration/ddfGenerator.ps1), and the .cab file can be found [here](https://github.com/RedHare-Exe/SEC-335/blob/main/Staging%20and%20Exfiltration/enum%20archives/enum.cab).
 # Exfiltration via C2 Channel
 ## Reverse Shell Setup
 ## File Exfiltration
