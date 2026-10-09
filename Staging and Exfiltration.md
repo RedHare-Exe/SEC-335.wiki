@@ -1,6 +1,7 @@
 # Enumeration
 ## Scripting
 ![[Pasted image 20261008230338.png]]
+
 I had the wonderful idea to host the enumeration script in my GitHub. Therefore, if you'd like to see the (well documented) script, head to [the file itself](https://github.com/RedHare-Exe/SEC-335/blob/main/Staging%20and%20Exfiltration/enum.ps1).
 ## Additional LOLBins
 ### `driverquery`
@@ -48,6 +49,18 @@ The `.zip` file made with Powershell's `Compress-Archive` cmdlet. Found [here](h
 `ddfGenerator.ps1` is a solution to the fact that `makecab` can't by default create an archive out of a folder. To make a `.cab` archive with multiple files in it, one has to create a `.ddf` file that describes the method of created the `.cab` file to `makecab`. `ddfGenerator.ps1` automates this process, then creates the `.cab` file, and deletes the `.ddf` file when it's done. `ddfGenerator.ps1` is available [here](https://github.com/RedHare-Exe/SEC-335/blob/main/Staging%20and%20Exfiltration/ddfGenerator.ps1), and the .cab file can be found [here](https://github.com/RedHare-Exe/SEC-335/blob/main/Staging%20and%20Exfiltration/enum%20archives/enum.cab).
 # Exfiltration via C2 Channel
 ## Reverse Shell Setup
+![[Pasted image 20261009133611.png]]
+
+Here, you can see the Meterpreter session opening at "Meterpreter session 1 opened."
 ## File Exfiltration
+![[Pasted image 20261009134133.png]]
+![[Pasted image 20261009134240.png]]
+
+The download command is listed at the top of the first screenshot, and the archives are listed at the bottom. Comparing the file sizes in the first screenshot with the second (the files on the Windows host), it's likely that the files didn't change in transit.
 # Archive Decompression and Verification
+![[untitled.mp4]]
+This video shows the extracting and checking of the files.
+## Questions to answer
+1. 7zip created the smallest file.
+2. `tar` and 7zip felt equally easy. I would say that `tar` was a little bit easier because it created a directory by default, instead of dumping all of the extracted files into the current folder. However, that's up to user preference.
 # Non-Standard Protocol Exfiltration
