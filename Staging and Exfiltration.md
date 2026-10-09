@@ -58,13 +58,13 @@ Here, you can see the Meterpreter session opening at "Meterpreter session 1 open
 
 The download command is listed at the top of the first screenshot, and the archives are listed at the bottom. Comparing the file sizes in the first screenshot with the second (the files on the Windows host), it's likely that the files didn't change in transit.
 # Archive Decompression and Verification
-![[untitled.mp4]]
+[Drive Link](https://drive.google.com/file/d/1_cgC_h4XThSjQtK2QQt1nm4U6bmrfH1k/view?usp=drive_link)
 This video shows the extracting and checking of the files.
 ## Questions to answer
 1. 7zip created the smallest file.
 2. `tar` and 7zip felt equally easy. I would say that `tar` was a little bit easier because it created a directory by default, instead of dumping all of the extracted files into the current folder. However, that's up to user preference.
 # Non-Standard Protocol Exfiltration
 ## Using HTTP POST
-![[2026-10-09 14-57-37.mp4]]![[2026-10-09 14-57-37.mp4]]
+[Drive Link](https://drive.google.com/file/d/1XVjetXjrfvYN8RxqsrR5mJmAgR3eB7QK/view?usp=drive_link)
 ## Using SMTP
-![[smtp.mp4]]
+[Drive Link](https://drive.google.com/file/d/1YvlHgJ-o__LrrW1FGjyVsUrCV7hGYqZf/view?usp=drive_link)
