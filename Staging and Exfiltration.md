@@ -1,8 +1,35 @@
 # Enumeration
 ## Scripting
 ![[Pasted image 20261008230338.png]]
-I had the wonderful idea to host the enumeration script in my GitHub. Therefore, if you'd like to see the (well documented) script, head to [the file itself](staging-and-exfiltration/enum.ps1)
+I had the wonderful idea to host the enumeration script in my GitHub. Therefore, if you'd like to see the (well documented) script, head to [the file itself](https://github.com/RedHare-Exe/SEC-335/blob/main/Staging%20and%20Exfiltration/enum.ps1).
 ## Additional LOLBins
+### `driverquery`
+```
+driverquery /v /fo csv > outFile.csv
+```
+`driverquery` lists every driver installed on the system. `/v` makes it verbose (including much more information) and `/fo csv` makes the output structured as a CSV file for ease of use. Driver information is valuable to an attacker because there are so many installed drivers on Windows, and any vulnerabilities could be exploited. This list can also give the attacker information on the installed applications on the device, as well as any peripherals that are attached.
+### `pktmon`
+```
+pktmon start
+pktmon stop
+```
+`pktmon` is a native packet capture tool for Windows. `start` starts packet capture, and creates a log file in `C:\Windows\system32\PktMon.etl` by default. `stop` stops capture. Packet capture allows an attacker to gain a massive amount of information about a users device, including what it's communicating with, potentially unencrypted communication, and broadcasts from nearby devices. It can also easily lead to setup for an Adversary in the Middle (AitM) attack.
+### `reg`
+```
+reg save HKLM\SAM outFile.hiv
+```
+`reg` is the command line tool for managing the Windows registry. The command above saves the Security Account Manager (SAM) hive to a file that can be exfiltrated. The SAM hive is a database of all the local accounts on the device and the hashes of their passwords. This gives an attacker more knowledge about the accounts on the device, and can turn into account hijacking if the passwords in the file are cracked.
+### `psr`
+```
+psr /start /output outFile.zip /sc 1 /gui 0
+psr /stop
+```
+`psr` is the command line tool for the Problem Steps Recorder. It's been deprecated, but is still present on versions of Windows that released before 2024. `psr` essentially allows the attacker to have a view of the user's desktop for however long they want, giving them an abundance of information on the user, the applications they use, who they contact, and potentially some of their personally identifiable information.
+### `cmdkey`
+```
+cmdkey /list
+```
+`cmdkey` is the Windows utility for storing and managing credentials for logging into other devices. `/list` shows all cached credentials. If you find accounts in  `/list`, it's worth it to check the groups that those accounts are a part of to see if you can use them for local privilege escalation.
 ## Compression
 # Exfiltration via C2 Channel
 ## Reverse Shell Setup
