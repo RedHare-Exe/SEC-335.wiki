@@ -77,13 +77,11 @@ After gaining initial access, I used my custom enumeration script ([found here](
 - Show the ARP table.
 - List SMB sessions (if running as administrator and available)
 - Show various system information with `sysinfo`.
+![[{BA92E707-BCFE-4E70-A3B9-20E1F2ACF78A}.png]]
 
 **Staging:**
-
-Data compressed using `7z a -p[password] data.7z staging_data.txt`.
-
-  
-
+![[{E549AA66-57AF-4E9A-B3C5-A30B4FCA5B47}.png]]
+Data compressed using PowerShell `Compress-Archive`.
 ### Phase 3: Exfiltration
 
 **Method:** ICMP Tunneling via `iodine`
