@@ -52,7 +52,6 @@ Upon execution, the following session was established:
 **User account verification:**
 ![[{C7A18106-0566-4167-AAA1-15F6DA10BBAE}.png]]
 ### Phase 2: Enumeration
-
 **Modules Executed:**
 
 | Command    | Use Case                                                                                 | Output                                          |
@@ -64,10 +63,20 @@ Upon execution, the following session was established:
 | `route`    | Shows the entire routing table for the device.                                           | ![[{AFA828EE-F476-43D2-A2E1-EA0CE974452D}.png]] |
 
 **Custom Script:**
-
-Deployed `enum.ps1` to gather registry keys related to autoruns. Output appended to `staging_data.txt`.
-
-  
+After gaining initial access, I used my custom enumeration script ([found here](https://github.com/RedHare-Exe/SEC-335/blob/main/Staging%20and%20Exfiltration/enum.ps1)) to:
+- Create a directory to save output files to.
+- Identify the current user, and their groups and privileges.
+- Show all running processes.
+- Show open network sockets and active connections.
+- Show running services.
+- Show all local user accounts.
+- Show all local groups.
+- List users in the local Administrators group.
+- Show network configurations.
+- Show firewall policies.
+- Show the ARP table.
+- List SMB sessions (if running as administrator and available)
+- Show various system information with `sysinfo`.
 
 **Staging:**
 
